@@ -29,6 +29,22 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y live-build debootstrap xorriso squashfs-tools grub-pc-bin grub-efi-amd64-bin mtools dosfstools
+      - name: Patch Ubuntu live-build Debian Contents index path
+        run: |
+          set -euo pipefail
+          sudo python3 - <<'PY'
+          from pathlib import Path
+          p = Path("/usr/lib/live/build/lb_chroot_linux-image")
+          s = p.read_text()
+          old_parent = '${LB_PARENT_DISTRIBUTION}/Contents-${LB_ARCHITECTURES}.gz'
+          new_parent = '${LB_PARENT_DISTRIBUTION}/main/Contents-${LB_ARCHITECTURES}.gz'
+          old_dist = '${LB_DISTRIBUTION}/Contents-${LB_ARCHITECTURES}.gz'
+          new_dist = '${LB_DISTRIBUTION}/main/Contents-${LB_ARCHITECTURES}.gz'
+          if old_parent not in s or old_dist not in s:
+              raise SystemExit("Unexpected live-build script; refusing an unsafe patch")
+          s = s.replace(old_parent, new_parent).replace(old_dist, new_dist)
+          p.write_text(s)
+          PY
       - name: Build VEM OS
         run: sudo ./scripts/build-iso.sh
       - name: Verify ISO and checksum
