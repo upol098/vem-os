@@ -1,9 +1,0 @@
-#!/bin/sh
-set -eu
-choice="$(zenity --list --title='VEM OS · Power' --text='Choose an action' --column='Action' 'Lock screen' 'Log out' 'Restart' 'Shut down' 2>/dev/null || true)"
-case "$choice" in
-  "Lock screen") swaylock -f ;;
-  "Log out") labwc --exit ;;
-  "Restart") systemctl reboot ;;
-  "Shut down") systemctl poweroff ;;
-esac

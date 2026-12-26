@@ -1,6 +1,0 @@
-#!/bin/sh
-set -eu
-[ -e "$HOME/.config/vem/welcome-seen" ] && exit 0
-mkdir -p "$HOME/.config/vem"
-zenity --info --title="Welcome to VEM OS" --width=440 --text="Welcome to VEM OS.\n\nSuper + D opens applications. Super + Enter opens the terminal. Super + E opens Files." || true
-touch "$HOME/.config/vem/welcome-seen"

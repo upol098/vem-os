@@ -1,6 +1,0 @@
-NAME="VEM OS"
-PRETTY_NAME="VEM OS Alpha"
-ID=vem
-ID_LIKE=debian
-VERSION="0.1.0-alpha"
-VERSION_CODENAME=trixie

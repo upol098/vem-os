@@ -1,8 +1,0 @@
-*.iso
-*.iso.sha256
-*.log
-.chroot/
-.binary/
-.build/
-.cache/
-build/
