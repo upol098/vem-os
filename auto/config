@@ -6,7 +6,6 @@ lb config noauto \
   --architectures amd64 \
   --archive-areas "main contrib non-free non-free-firmware" \
   --binary-images iso-hybrid \
-  --bootloaders "grub-efi syslinux" \
   --debian-installer false \
   --apt-recommends true \
   --firmware-binary true \
@@ -15,5 +14,4 @@ lb config noauto \
   --iso-application "VEM OS" \
   --iso-publisher "VEM OS Project" \
   --iso-volume "VEM_OS_01" \
-  --image-name "vem-os-alpha-amd64" \
   --bootappend-live "boot=live components username=vem hostname=vem-os locales=en_US.UTF-8 keyboard-layouts=us quiet splash"
