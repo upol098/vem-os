@@ -1,0 +1,8 @@
+font=Inter 10
+background-color=#111a2bf2
+text-color=#edf3ff
+border-color=#526b9b
+border-size=1
+border-radius=12
+padding=12
+default-timeout=5000

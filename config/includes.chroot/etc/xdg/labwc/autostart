@@ -1,0 +1,6 @@
+#!/bin/sh
+swaybg -i /usr/share/backgrounds/vem/vem-aurora.svg -m fill &
+mako &
+nm-applet --indicator &
+/usr/libexec/polkit-mate-authentication-agent-1 &
+waybar &

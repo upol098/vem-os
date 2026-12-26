@@ -1,0 +1,23 @@
+[
+  {
+    "layer":"top","position":"top","height":38,"spacing":8,
+    "modules-left":["custom/launcher","wlr/workspaces"],
+    "modules-center":["clock"],
+    "modules-right":["network","pulseaudio","battery","cpu","memory","tray","custom/power"],
+    "custom/launcher":{"format":" ◉  VEM ","tooltip":"Applications","on-click":"wofi --show drun"},
+    "wlr/workspaces":{"format":"{name}","on-click":"activate"},
+    "clock":{"format":"{:%a, %d %b  %H:%M}","tooltip":true},
+    "network":{"format-wifi":"  {essid}","format-ethernet":"󰈀  Connected","format-disconnected":"󰖪  Offline","on-click":"nm-connection-editor"},
+    "pulseaudio":{"format":"{icon} {volume}%","format-muted":"󰝟 Muted","format-icons":{"default":["󰕿","󰖀","󰕾"]},"on-click":"pavucontrol","on-click-right":"pamixer -t"},
+    "battery":{"format":"{icon} {capacity}%","format-icons":["󰂎","󰁺","󰁻","󰁼","󰁽","󰁾","󰂀","󰂁","󰂂","󰁹"]},
+    "cpu":{"format":"󰍛 {usage}%"},
+    "memory":{"format":"󰘚 {percentage}%"},
+    "tray":{"spacing":8},
+    "custom/power":{"format":" ⏻ ","tooltip":"Power options","on-click":"vem-power"}
+  },
+  {
+    "layer":"top","position":"bottom","height":54,"margin-bottom":8,
+    "margin-left":360,"margin-right":360,"modules-center":["wlr/taskbar"],
+    "wlr/taskbar":{"format":"{icon}","icon-size":24,"tooltip-format":"{title}","on-click":"activate","on-click-middle":"close"}
+  }
+]
