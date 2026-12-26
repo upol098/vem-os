@@ -1,0 +1,20 @@
+{
+  "name": "bar",
+  "layer": "top",
+  "position": "top",
+  "height": 42,
+  "spacing": 8,
+  "modules-left": ["custom/activities", "wlr/workspaces"],
+  "modules-center": ["clock"],
+  "modules-right": ["network", "bluetooth", "pulseaudio", "battery", "custom/quick-settings", "custom/power"],
+
+  "custom/activities": {"format": "  VEM  ", "tooltip": false, "on-click": "upolos-launcher"},
+  "wlr/workspaces": {"format": "{name}", "on-click": "activate"},
+  "clock": {"format": "{:%a, %d %b  %H:%M}", "tooltip-format": "{:%A, %d %B %Y}"},
+  "network": {"format-wifi": "Wi-Fi", "format-ethernet": "LAN", "format-disconnected": "Offline", "tooltip-format": "{ifname}: {ipaddr}", "on-click": "nm-connection-editor"},
+  "bluetooth": {"format": "BT", "format-disabled": "BT off", "format-off": "BT off", "format-connected": "BT {num_connections}", "on-click": "blueman-manager"},
+  "pulseaudio": {"format": "Audio {volume}%", "format-muted": "Muted", "on-click": "pavucontrol", "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", "scroll-step": 5},
+  "battery": {"format": "{capacity}%", "states": {"warning": 25, "critical": 10}},
+  "custom/quick-settings": {"format": "  Controls  ", "tooltip": "VEM Quick Settings", "on-click": "upolos-control-center"},
+  "custom/power": {"format": "  Power  ", "tooltip": "Power menu", "on-click": "wlogout"}
+}
