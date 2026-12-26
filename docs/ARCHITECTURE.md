@@ -1,13 +1,18 @@
-# UPOLOS D2 architecture
+# Architecture
 
-- Base: Debian 13 trixie amd64, systemd, live-boot and live-config.
-- Display: labwc Wayland, SDDM, XWayland.
-- Desktop: Waybar panel/dock, Wofi launcher, UPOLOS control menu, mako, swaylock and swayidle.
-- Services: NetworkManager, PipeWire/WirePlumber, BlueZ, polkit, AccountsService.
-- Low-memory: zram-tools, bounded journald and conservative sysctl.
-- Installer: Calamares, GRUB for BIOS/UEFI.
-- Image: Debian live-build hybrid ISO, firmware and VM guest tools.
+1. Base image: Debian 13 Trixie, amd64, live-boot and systemd.
+2. Session: labwc on Wayland; SDDM presents the VEM Desktop session.
+3. Shell: Waybar top panel/taskbar, Wofi launcher and Mako notifications.
+4. Utilities: Foot, Thunar, Firefox ESR, PipeWire, WirePlumber and NetworkManager.
+5. Visual layer: original VEM aurora wallpaper, navy glass surfaces, blue accent, Inter/Noto fonts and Papirus icons.
+6. Image pipeline: Debian live-build creates a hybrid ISO; GitHub Actions stores the ISO.
 
-Live autologin/passwordless sudo must be limited to live media and removed from installed systems. Installed users must be created by the installer. Keep labwc as the only default desktop. Controls must call real system tools.
+## Shortcuts
+- Super+D: app launcher
+- Super+Enter: terminal
+- Super+E: file manager
+- Super+L: lock screen
+- Super+Q: close active window
+- Alt+F2: run command
 
-4 GB RAM is a design target, not a measured guarantee. Measure before advertising compatibility.
+Custom settings, welcome wizard, software center, update manager, installer branding and recovery are planned after the base session is boot-tested.

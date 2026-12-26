@@ -1,3 +1,0 @@
-#!/bin/sh
-set -eu
-exec wofi --show drun --prompt "VEM OS" --allow-images --insensitive --width 640 --height 600

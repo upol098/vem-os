@@ -1,36 +1,9 @@
-* {
-  font-family: Inter, "Noto Sans", sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-  min-height: 0;
-  border: none;
-  box-shadow: none;
-  text-shadow: none;
-}
-window#waybar.bar {
-  background: rgba(12, 15, 25, 0.84);
-  color: #f2f5fb;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-.bar .modules-left, .bar .modules-center, .bar .modules-right { padding: 0 9px; }
-.bar .module { margin: 4px 2px; padding: 0 10px; border-radius: 13px; background: transparent; }
-.bar .module:hover { background: rgba(255, 255, 255, 0.09); }
-.bar #custom-activities { color: #8db4ff; font-weight: 700; letter-spacing: 0.8px; }
-.bar #clock { font-weight: 600; }
-.bar #battery.warning { color: #ffb86b; }
-.bar #battery.critical { color: #ff7777; }
-.bar #custom-quick-settings { color: #a9c7ff; }
-.bar #custom-power { color: #ff9b9b; }
-
-window#waybar.dock {
-  background: rgba(15, 18, 29, 0.78);
-  color: #f2f5fb;
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  border-radius: 22px;
-}
-.dock .modules-left, .dock .modules-center, .dock .modules-right { padding: 7px 5px; }
-.dock .module { margin: 4px 2px; padding: 10px 0; border-radius: 14px; font-size: 20px; }
-.dock .module:hover { background: rgba(255, 255, 255, 0.12); }
-.dock #taskbar button { margin: 3px 0; padding: 5px; border-radius: 12px; }
-.dock #taskbar button.active { background: rgba(91, 140, 255, 0.28); }
-tooltip { background: rgba(18, 22, 35, 0.97); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 7px 10px; color: #f2f5fb; }
+* { font-family: Inter, "Noto Sans", sans-serif; font-size: 12px; min-height: 0; }
+window#waybar { background: transparent; color: #edf3ff; }
+window#waybar > box { background: rgba(13,20,36,.88); border: 1px solid rgba(154,183,235,.18); border-radius: 14px; margin: 7px 12px 0; padding: 0 10px; }
+#custom-launcher { color: #fff; font-weight: 700; background: #4f7cff; border-radius: 10px; margin: 5px 8px 5px 0; padding: 0 12px; }
+#workspaces button, #taskbar button { color: #aab8d2; border-radius: 10px; padding: 0 9px; margin: 5px 2px; }
+#workspaces button.active, #taskbar button.active { color: #fff; background: rgba(105,145,230,.28); }
+#clock, #network, #pulseaudio, #battery, #cpu, #memory, #tray, #custom-power { padding: 0 8px; margin: 5px 1px; border-radius: 9px; }
+#custom-power { color: #ffb6bd; }
+tooltip { background: #111a2b; border: 1px solid #334663; border-radius: 8px; }

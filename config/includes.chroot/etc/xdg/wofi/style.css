@@ -1,0 +1,6 @@
+window { background: rgba(15,23,39,.97); color: #edf3ff; border: 1px solid rgba(135,166,220,.35); border-radius: 18px; font-family: Inter,sans-serif; }
+#input { margin: 14px; padding: 12px 14px; color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(150,180,230,.2); border-radius: 12px; }
+#inner-box { margin: 0 10px 12px; }
+#entry { padding: 10px 12px; border-radius: 10px; }
+#entry:selected { background: rgba(83,126,220,.35); }
+#text { margin-left: 10px; }

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=VEM Desktop
+Comment=VEM OS Wayland desktop
+Exec=labwc
+Type=Application
+DesktopNames=VEM

@@ -1,45 +1,51 @@
-name: Build VEM OS ISO
-concurrency:
-  group: upolos-d2-iso-${{ github.ref }}
-  cancel-in-progress: true
+name: VEM OS - Build ISO
 on:
-  workflow_dispatch:
   push:
     branches: [main]
-    paths: ['auto/**', 'config/**', 'scripts/**', '.github/workflows/build-iso.yml']
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: vem-os-build-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  build:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 240
+  validate:
+    name: Validate source
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate source
+      - name: Install validation tools
+        run: sudo apt-get update && sudo apt-get install -y shellcheck python3
+      - name: Run checks
+        run: bash tests/check-source.sh
+  build:
+    name: Build Debian 13 hybrid ISO
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install live-build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3
-          bash scripts/check-source.sh
-      - name: Build ISO
+          sudo apt-get install -y live-build debootstrap xorriso squashfs-tools grub-pc-bin grub-efi-amd64-bin mtools dosfstools
+      - name: Build VEM OS
+        run: sudo ./scripts/build-iso.sh
+      - name: Verify ISO and checksum
         run: |
-          sudo apt-get update
-          sudo apt-get install -y live-build
-          LIVE_BUILD_HOOK="$(dpkg -L live-build | grep '/lb_chroot_linux-image$' | head -n 1)"
-          if [ -z "$LIVE_BUILD_HOOK" ]; then
-            echo "Could not locate live-build kernel hook"
-            dpkg -L live-build
-            exit 1
-          fi
-          sudo sed -i 's|/dists/${LB_PARENT_DISTRIBUTION}/Contents-|/dists/${LB_PARENT_DISTRIBUTION}/main/Contents-|g; s|/dists/${LB_DISTRIBUTION}/Contents-|/dists/${LB_DISTRIBUTION}/main/Contents-|g' "$LIVE_BUILD_HOOK"
-          sudo bash scripts/build-iso.sh
-      - name: Upload ISO and checksums
+          set -euo pipefail
+          ISO="$(find . -maxdepth 1 -type f -name '*.iso' -print -quit)"
+          test -n "$ISO"
+          test -s "$ISO"
+          sha256sum -c "$ISO.sha256"
+          file "$ISO"
+      - name: Upload ISO artifact
         uses: actions/upload-artifact@v4
         with:
-          name: vem-os-amd64-iso
+          name: vem-os-alpha-amd64
           path: |
-            dist/VEM-OS-amd64.iso
-            dist/SHA256SUMS
-            dist/live-build.log
-            dist/build-info.txt
+            *.iso
+            *.iso.sha256
           if-no-files-found: error
-          retention-days: 14
+          compression-level: 0
+          retention-days: 30

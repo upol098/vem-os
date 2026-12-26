@@ -1,48 +1,50 @@
 # VEM OS
 
-**A lightweight, polished Debian desktop built for everyday PCs.**
+A fresh Debian 13 desktop distribution: lightweight Wayland session, coherent glass-inspired styling and reproducible hybrid ISO builds.
 
-VEM OS is an independent Debian 13 (Trixie) amd64 distribution. Its desktop is built around labwc/Wayland and a custom VEM experience, with a focus on low-resource systems, clear defaults and reliable installation.
+**Status: early alpha.** A successful build is not considered a successful release until the ISO has also passed VM boot and desktop checks.
 
-## Desktop
-- labwc Wayland compositor with XWayland compatibility.
-- Waybar top panel and separate left-side application dock.
-- Wofi application launcher and VEM Quick Settings.
-- Custom SDDM login screen with user/session selection, password authentication and power controls.
-- Thunar, Firefox ESR, Foot terminal, Mousepad and mpv.
-- NetworkManager, PipeWire/WirePlumber, Bluetooth and polkit.
-- Dark translucent surfaces, rounded controls and blue accent styling.
+## Reference projects
 
-## System
-- Debian 13 Trixie, amd64.
-- Hybrid live ISO with BIOS and UEFI boot support.
-- Calamares installer and GRUB installation.
-- Firmware, Mesa/Vulkan, Intel/AMD microcode and VM guest tools.
-- zram and conservative system defaults for low-memory machines.
+VEM OS is a new implementation informed by:
+- [Lumo OS](https://github.com/salom600/lumo-os): Debian 13, labwc, Waybar, SDDM, small desktop utilities and automated ISO testing.
+- [Luma OS](https://github.com/ikarelin/luma-os): coherent defaults, polished visual direction, dock-first workflow and original branding.
+
+No repository files, logos, wallpapers or themes are copied from those projects. See [docs/INSPIRATION.md](docs/INSPIRATION.md).
+
+## Stack
+
+- Debian 13 Trixie / amd64
+- labwc Wayland session
+- Waybar panel and taskbar, Wofi launcher, Mako notifications
+- SDDM, Foot, Thunar, Firefox ESR
+- PipeWire, WirePlumber, NetworkManager
+- Debian live-build hybrid ISO
 
 ## Build
-GitHub Actions builds the ISO from the repository. The build is split into bootstrap, chroot and binary stages so BIOS boot files are verified and staged in the live-build chroot before the ISO bootloader stage.
 
-On a Debian 13 build host:
-```sh
+On Debian 13 or Ubuntu x86_64:
+
+```bash
 sudo apt update
-sudo apt install -y live-build isolinux syslinux-common xorriso grub-pc-bin grub-efi-amd64-bin mtools dosfstools squashfs-tools debootstrap
-git clone https://github.com/upol098/upolos-d2-.git
-cd upolos-d2-
-sudo bash scripts/build-iso.sh
+sudo apt install -y live-build debootstrap xorriso squashfs-tools grub-pc-bin grub-efi-amd64-bin mtools dosfstools
+git clone https://github.com/upol098/vem-os.git
+cd vem-os
+sudo ./scripts/build-iso.sh
 ```
 
-Output: `dist/VEM-OS-amd64.iso` with SHA256 checksum and build logs.
+The ISO and SHA-256 file are created in the repository root. GitHub Actions performs source validation, builds the ISO and uploads the artifact.
 
-Run source checks before building:
-```sh
-bash scripts/check-source.sh
+## Validate
+
+```bash
+make check
 ```
 
-The 4 GB RAM target is a design goal, not a measured guarantee. Test the ISO in a VM and on representative hardware before installing it over an existing operating system.
+See [BUILDING](docs/BUILDING.md), [ARCHITECTURE](docs/ARCHITECTURE.md), [VM TESTING](docs/VM-TESTING.md) and [ROADMAP](docs/ROADMAP.md).
 
-## Upstream references
-- Lumo OS: lightweight labwc/Waybar desktop architecture, controls and greeter design.
-- Luma OS: Debian live-build, hybrid ISO and Calamares configuration patterns.
+## Alpha limitations
 
-See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for attribution and license details.
+Installer integration, custom greeter, graphical settings, software center, update tooling and recovery are not yet complete. Hardware support and memory use must be measured; no performance number is promised until tested.
+
+Original VEM OS source is MIT licensed. Third-party packages retain their own licenses.
